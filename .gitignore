@@ -1,0 +1,35 @@
+# Local environments and generated Python files
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/
+
+# External assets and new experiments
+third_party/
+outputs/
+runs/
+wandb/
+*.h5
+*.hdf5
+*.tar.gz
+*.log
+*.pt
+!checkpoints/*/*.pt
+
+# Workstation metadata
+.DS_Store
+.AppleDouble
+._*
+.idea/
+.vscode/
+.env
+.env.*

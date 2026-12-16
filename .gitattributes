@@ -1,0 +1,17 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.toml text eol=lf
+
+# Preserve the byte streams referenced by the experiment and replay checks.
+configs/*.json -text
+checkpoints/index.json -text
+evaluation/data/*.csv -text
+assets/demos/traces/*.json -text
+paper/*.html -text
+*.gif binary
+*.mp4 binary
+*.png binary
+*.pdf binary
+*.pt binary

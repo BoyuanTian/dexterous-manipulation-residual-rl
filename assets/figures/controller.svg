@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="448" viewBox="0 0 1080 448" role="img" aria-labelledby="title desc">
+  <title id="title">Residual control and condition sampling</title>
+  <desc id="desc">At 20 Hz, a frozen script sets finger targets. The actor reads the current state and script features to adjust four targets. MuJoCo applies the clipped targets. The scorer checks the hold. During training, the sampler uses recent outcomes to pick the next condition.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+  <rect width="1080" height="448" fill="#ffffff"/>
+  <text x="28" y="34" font-weight="bold" font-size="19" fill="#4b6372" letter-spacing="1.2">EACH CONTROL STEP  ·  20 Hz</text>
+  <rect x="28" y="55" width="266" height="91" rx="9" fill="#f3f6f9" stroke="#c8d5dd" stroke-width="1.5"/>
+  <text x="47" y="92" font-weight="bold" font-size="25" fill="#162b3d">Frozen script</text>
+  <text x="47" y="122" font-size="20" fill="#4b6372">Turn, then hold</text>
+  <path d="M294 101H658" stroke="#46637a" stroke-width="2.5" fill="none"/>
+  <text x="474" y="86" text-anchor="middle" font-size="20" fill="#4b6372">20 nominal finger targets</text>
+  <path d="M161 146V184" stroke="#46637a" stroke-width="2.5" fill="none"/>
+  <rect x="28" y="187" width="266" height="91" rx="9" fill="#f3f6f9" stroke="#c8d5dd" stroke-width="1.5"/>
+  <text x="47" y="224" font-weight="bold" font-size="25" fill="#162b3d">State + script</text>
+  <text x="47" y="254" font-size="20" fill="#4b6372">78 input features</text>
+  <path d="M294 232H343" stroke="#46637a" stroke-width="2.5" fill="none"/>
+  <rect x="346" y="187" width="247" height="91" rx="9" fill="#e8f5f3" stroke="#74ada5" stroke-width="1.5"/>
+  <text x="366" y="224" font-weight="bold" font-size="25" fill="#00665f">PPO actor</text>
+  <text x="366" y="254" font-size="20" fill="#4b6372">4 bounded offsets</text>
+  <path d="M593 232H687V130" stroke="#46637a" stroke-width="2.5" fill="none"/>
+  <circle cx="687" cy="101" r="26" fill="#fff" stroke="#46637a" stroke-width="2.5"/>
+  <path d="M674 101H700 M687 88V114" stroke="#162b3d" stroke-width="3.5"/>
+  <path d="M713 101H779" stroke="#46637a" stroke-width="2.5" fill="none"/>
+  <rect x="782" y="55" width="270" height="91" rx="9" fill="#f3f6f9" stroke="#c8d5dd" stroke-width="1.5"/>
+  <text x="801" y="92" font-weight="bold" font-size="25" fill="#162b3d">MuJoCo</text>
+  <text x="801" y="122" font-size="20" fill="#4b6372">Apply clipped targets</text>
+  <path d="M917 146V184" stroke="#46637a" stroke-width="2.5" fill="none"/>
+  <rect x="782" y="187" width="270" height="91" rx="9" fill="#f3f6f9" stroke="#c8d5dd" stroke-width="1.5"/>
+  <text x="801" y="224" font-weight="bold" font-size="25" fill="#162b3d">Task scorer</text>
+  <text x="801" y="254" font-size="20" fill="#4b6372">Angle, support, speed</text>
+  <path d="M28 306H1052" stroke="#d3dee5" stroke-width="1.5"/>
+  <text x="28" y="341" font-weight="bold" font-size="19" fill="#4b6372" letter-spacing="1.2">BETWEEN TRAINING EPISODES</text>
+  <path d="M917 278V386H743" stroke="#46637a" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+  <text x="825" y="368" font-size="20" fill="#4b6372" text-anchor="middle">Outcome</text>
+  <rect x="430" y="351" width="310" height="69" rx="9" fill="#fff3eb" stroke="#d99c77" stroke-width="1.5"/>
+  <text x="585" y="394" font-weight="bold" font-size="25" fill="#97450e" text-anchor="middle">Condition sampler</text>
+  <path d="M430 386H349" stroke="#46637a" stroke-width="2.5" fill="none"/>
+  <text x="28" y="394" font-weight="bold" font-size="25" fill="#162b3d">Next friction and pose</text>
+  <path fill="#46637a" d="M659 101l-14 -7v14Z M161 185l-7 -14h14Z M344 232l-14 -7v14Z M687 128l-7 14h14Z M781 101l-14 -7v14Z M917 185l-7 -14h14Z M741 386l14 -7v14Z M348 386l14 -7v14Z"/>
+  </g>
+</svg>

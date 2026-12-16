@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "frozen_for": "2026-11-30 through 2026-12-03",
+  "study": "thin_coin_60_degree_reorient",
+  "scene": "headless_tabletop",
+  "domain_file": "configs/coin_residual_domain.json",
+  "domain": {
+    "schema_version": 1,
+    "selection": "Development sweep: stable nominal, low-friction execution drops/hold failures, high-friction insufficient rotation, and mild combined pose variation. Uniform probability over four cells; friction is a discrete grid, not a continuous interval. Translation and palm rotation-vector components are independently uniform within each cell's bounds.",
+    "training_cells": [
+      {
+        "name": "nominal",
+        "friction": 1.0,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_0.6",
+        "friction": 0.6,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_1.8",
+        "friction": 1.8,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "combined_0.8",
+        "friction": 0.8,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      }
+    ],
+    "validation_conditions": [
+      {
+        "name": "nominal",
+        "friction": 1.0,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_0.6",
+        "friction": 0.6,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_1.8",
+        "friction": 1.8,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "combined_0.8",
+        "friction": 0.8,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      }
+    ],
+    "validation_seeds": [
+      100,
+      101,
+      102,
+      103
+    ],
+    "reserved_final_seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019
+    ],
+    "reserved_final_combinations": [
+      {
+        "friction": 0.6,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      },
+      {
+        "friction": 1.4,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      }
+    ]
+  },
+  "scorer": {
+    "target_degrees": 60,
+    "tolerance_degrees": 5,
+    "consecutive_hold_steps": 10,
+    "control_hz": 20,
+    "horizon": 120,
+    "physics_timestep_seconds": 0.002,
+    "unchanged_physical_gates": true
+  },
+  "residual": {
+    "joints": [
+      "finger2_joint1",
+      "finger2_joint2",
+      "finger3_joint1",
+      "finger3_joint2"
+    ],
+    "bounds": [
+      0.08,
+      0.04,
+      0.08,
+      0.04
+    ]
+  },
+  "reward": {
+    "gamma": 0.99,
+    "progress_scale": 2.0,
+    "success_bonus": 5.0,
+    "step_cost": 0.01,
+    "drop_cost": 2.0,
+    "violation_cost": 2.0,
+    "residual_cost": 0.001
+  },
+  "ppo": {
+    "hidden_size": 64,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "value_coefficient": 0.5,
+    "entropy_coefficient": 0.0,
+    "max_grad_norm": 0.5,
+    "epochs": 4,
+    "minibatch_size": 64,
+    "rollout_steps": 256,
+    "initial_log_std": -2.0
+  },
+  "observation": {
+    "dim": 78,
+    "dtype": "float32",
+    "normalization": "native units; no running normalization",
+    "order": [
+      "hand_qpos20",
+      "hand_qvel20",
+      "coin_position_palm3",
+      "face_normal_palm3",
+      "target_normal_palm3",
+      "coin_position_difference_velocity3",
+      "normal_difference_velocity3",
+      "elapsed_step_over_120",
+      "next_script_step_over_60_clipped",
+      "next_nominal_targets20",
+      "hold_count_over_10"
+    ],
+    "friction_condition_or_failure_inputs": false,
+    "simulator_state_inputs": true
+  },
+  "samplers": {
+    "methods": [
+      "uniform",
+      "success_rate_curriculum",
+      "failure_aware_curriculum"
+    ],
+    "warmup": "one request per cell in shuffled order",
+    "window_completed_valid_episodes_per_cell": 20,
+    "uniform_mixture_probability": 0.25,
+    "failure_draw": "uniform over observed nonzero failure types, then cells proportional to recent within-cell type frequency",
+    "empty_windows": "zero adaptive weight",
+    "no_failures": "uniform",
+    "success_rate_ablation": "merge all execution failures before the same adaptive rule",
+    "initialization_rejection": "one attempt; logged, excluded from sampler outcome windows; next request is a fresh sampler draw"
+  },
+  "seed_split": {
+    "baseline": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "pilot_learner": 23,
+    "pilot_reset_start": 2000,
+    "validation": [
+      100,
+      101,
+      102,
+      103
+    ],
+    "training_learners": [
+      31,
+      47,
+      89
+    ],
+    "training_reset_starts": [
+      10000,
+      1010000,
+      2010000
+    ],
+    "final": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019
+    ]
+  },
+  "budget": {
+    "control_steps_per_seed": 65536,
+    "independent_seeds_per_method": 3,
+    "methods": 3,
+    "total_training_control_steps": 589824,
+    "validation_interval": 8192,
+    "validation_steps": [
+      0,
+      8192,
+      16384,
+      24576,
+      32768,
+      40960,
+      49152,
+      57344,
+      65536
+    ],
+    "settling_steps_per_request": 60,
+    "settling_charged_separately": true,
+    "fallback_control_steps_per_seed": 32768,
+    "full_scale_reference_per_seed": 1048576,
+    "machine_hours_allocation": 48,
+    "cost_reserve_multiplier": 1.5
+  },
+  "metrics": {
+    "primary": "strict_successes_per_requested_attempt",
+    "also": [
+      "initialization_acceptance",
+      "strict_success_per_valid_start",
+      "failure_counts",
+      "final_angle_errors",
+      "reset_cost",
+      "wall_seconds",
+      "per_training_seed_spread"
+    ],
+    "efficiency": [
+      "normalized_trapezoidal_AUC_0_to_65536",
+      "first_checkpoint_at_or_above_0.90"
+    ],
+    "threshold": 0.9,
+    "threshold_successes_on_16": 15,
+    "unreached_label": "unreached by 65536",
+    "persistent_crossing": "also report whether next planned checkpoint remains above threshold"
+  },
+  "checkpoint_selection": {
+    "candidates": "step0 and multiples of8192 through65536",
+    "maximize": "validation strict successes per request",
+    "tie": "earliest training step",
+    "report_final_budget_separately": true,
+    "final_test_used_for_selection": false,
+    "freeze_deadline": "2026-12-03"
+  },
+  "final_panel": {
+    "evaluation_dates": "2026-12-04 through 2026-12-10",
+    "conditions": [
+      {
+        "name": "nominal",
+        "friction": 1.0,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_0.6",
+        "friction": 0.6,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_0.8",
+        "friction": 0.8,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_1.4",
+        "friction": 1.4,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "friction_1.8",
+        "friction": 1.8,
+        "translation_mm": 0.25,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "translation_0.5mm",
+        "friction": 1.0,
+        "translation_mm": 0.5,
+        "tilt_deg": 0.0
+      },
+      {
+        "name": "tilt_3deg",
+        "friction": 1.0,
+        "translation_mm": 0.25,
+        "tilt_deg": 3.0
+      },
+      {
+        "name": "combined_0.8",
+        "friction": 0.8,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      },
+      {
+        "name": "reserved_combined_0.6",
+        "friction": 0.6,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      },
+      {
+        "name": "reserved_combined_1.4",
+        "friction": 1.4,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      }
+    ],
+    "seeds": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011,
+      1012,
+      1013,
+      1014,
+      1015,
+      1016,
+      1017,
+      1018,
+      1019
+    ],
+    "requests_per_policy": 200,
+    "policies": 10,
+    "total_requests": 2000,
+    "reserved_combinations_never_used_in_development": [
+      {
+        "friction": 0.6,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      },
+      {
+        "friction": 1.4,
+        "translation_mm": 0.5,
+        "tilt_deg": 1.0
+      }
+    ]
+  },
+  "checkpoint_resume": "inference reload supported; exact mid-episode simulator continuation unsupported",
+  "pilot_is_formal_replicate": false,
+  "pilot_calibration": {
+    "result_file": "outputs/nov_23_29/uniform_pilot_2026_11_22_01/results.json",
+    "result_sha256": "45b87c4302ef50ce63741169d8e27fb8a2285fdf60f7a3d36c95ea94c58732f3",
+    "budget_file": "outputs/nov_23_29/budget.json",
+    "training_end_to_end_control_steps_per_second": 21.495120386022357,
+    "selected_total_hours_including_final_and_reserve": 17.083352656895762,
+    "full_scale_reference_hours_including_final_and_reserve": 216.94477346064517,
+    "fallback_total_hours_including_final_and_reserve": 10.421305296770782
+  }
+}

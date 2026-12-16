@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dexterous-manipulation-residual-rl"
+version = "0.0.1"
+description = "Residual PPO and curriculum sampling for 60-degree in-hand coin reorientation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+analysis = ["matplotlib>=3.8", "scipy>=1.11"]
+learning = ["torch>=2.7,<3", "scipy>=1.11"]
+media = ["opencv-python-headless>=4.8", "Pillow>=10", "matplotlib>=3.8"]
+dev = ["pytest>=7", "scipy>=1.11"]
+# The original simulator used this robosuite revision and the external Wuji
+# description. See docs/running.md for the asset checkout and environment.
+sim = [
+    "torch==2.7.1",
+    "numpy==2.2.5",
+    "scipy==1.15.3",
+    "mujoco==3.3.1",
+    "robosuite @ git+https://github.com/ARISE-Initiative/robosuite.git@5ce6643f3092639d08f7b0f90ed1c6a84f50552c",
+]
+
+[tool.setuptools.packages.find]
+include = ["dexcasa", "dexcasa.*", "scripts", "evaluation", "configs", "checkpoints", "assets"]
+
+[tool.setuptools.package-data]
+assets = ["demos/traces/*.json", "demos/*.mp4"]
+evaluation = ["data/*.csv"]
+configs = ["*.json"]
+checkpoints = ["index.json", "*/*.pt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["simulation: needs the simulator and Wuji hand assets"]

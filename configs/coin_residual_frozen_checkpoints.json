@@ -1,0 +1,174 @@
+{
+  "checkpoints": [
+    {
+      "method": "uniform",
+      "learner_seed": 31,
+      "training_steps": 65536,
+      "path": "outputs/nov_30_dec_3/formal/uniform_seed31/checkpoint_0065536.pt",
+      "sha256": "93e7682e0fd5d3f14ada3d8556d6e439bd587f74747ce5615ad2b93259bc3f5b",
+      "successes": 13,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 13,
+      "deterministic_probe": [
+        -0.013932221569120884,
+        0.04639528691768646,
+        0.050089769065380096,
+        -0.023338526487350464
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "uniform",
+      "learner_seed": 47,
+      "training_steps": 8192,
+      "path": "outputs/nov_30_dec_3/formal/uniform_seed47/checkpoint_0008192.pt",
+      "sha256": "7b22a9d23ebc5180f6a92beefb56e98c8ee2037b397f872c04958267ce01e6dd",
+      "successes": 12,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 6,
+      "deterministic_probe": [
+        -0.005593294743448496,
+        -0.010378044098615646,
+        0.01757487654685974,
+        0.046743813902139664
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "uniform",
+      "learner_seed": 89,
+      "training_steps": 24576,
+      "path": "outputs/nov_30_dec_3/formal/uniform_seed89/checkpoint_0024576.pt",
+      "sha256": "1b82aca9469997fcb1ef09639e5c7bf4f450332ca5236e4fafad3d1aea6e4871",
+      "successes": 12,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 6,
+      "deterministic_probe": [
+        -0.11199753731489182,
+        0.007804056629538536,
+        -0.08696254342794418,
+        0.013357778079807758
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "success_rate_curriculum",
+      "learner_seed": 31,
+      "training_steps": 16384,
+      "path": "outputs/nov_30_dec_3/formal/success_rate_curriculum_seed31/checkpoint_0016384.pt",
+      "sha256": "75b269ddfb94f86e7f642faf4b10ed7b3d0a1f5da7363d30c836e72e349df7e7",
+      "successes": 12,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 7,
+      "deterministic_probe": [
+        0.066706083714962,
+        -0.030229035764932632,
+        0.05034371837973595,
+        0.019103478640317917
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "success_rate_curriculum",
+      "learner_seed": 47,
+      "training_steps": 65536,
+      "path": "outputs/nov_30_dec_3/formal/success_rate_curriculum_seed47/checkpoint_0065536.pt",
+      "sha256": "72d56273a1c3f5dea310fca2f16d715e5595dd42a0c3339691e499754cf05dd1",
+      "successes": 15,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 15,
+      "deterministic_probe": [
+        0.1474209576845169,
+        -0.025984348729252815,
+        0.05521378666162491,
+        -0.11122377961874008
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "success_rate_curriculum",
+      "learner_seed": 89,
+      "training_steps": 8192,
+      "path": "outputs/nov_30_dec_3/formal/success_rate_curriculum_seed89/checkpoint_0008192.pt",
+      "sha256": "0ff9973c49cc71348df996385156cfb8606cb45cb8ddec34ccc2ea6a5694e251",
+      "successes": 12,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 12,
+      "deterministic_probe": [
+        0.022975534200668335,
+        0.006972318980842829,
+        0.005046454258263111,
+        0.028853636234998703
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "failure_aware_curriculum",
+      "learner_seed": 31,
+      "training_steps": 8192,
+      "path": "outputs/nov_30_dec_3/formal/failure_aware_curriculum_seed31/checkpoint_0008192.pt",
+      "sha256": "ddeb9b7a1f0a18255e37cc532d22232f2d71a7679bd7ac4ed708d1b2072f6851",
+      "successes": 15,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 5,
+      "deterministic_probe": [
+        0.06171528622508049,
+        -0.0405350886285305,
+        0.0077202776446938515,
+        -0.05587290599942207
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "failure_aware_curriculum",
+      "learner_seed": 47,
+      "training_steps": 24576,
+      "path": "outputs/nov_30_dec_3/formal/failure_aware_curriculum_seed47/checkpoint_0024576.pt",
+      "sha256": "639dea099a844d2cc2068ff86976e9ea94fc81549fb5cf21e5275ed3d9617ecc",
+      "successes": 16,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 11,
+      "deterministic_probe": [
+        -0.04498843476176262,
+        0.08467569947242737,
+        0.004482290241867304,
+        -0.0045087640173733234
+      ],
+      "reload_probe_matches_validation": true
+    },
+    {
+      "method": "failure_aware_curriculum",
+      "learner_seed": 89,
+      "training_steps": 40960,
+      "path": "outputs/nov_30_dec_3/formal/failure_aware_curriculum_seed89/checkpoint_0040960.pt",
+      "sha256": "a9a34de2cc25d79e56f2d3c00182b5edbfc06efe9b05fad0d159fa8918a3a29a",
+      "successes": 15,
+      "requested": 16,
+      "selection": "Maximum validation successes per request, earliest training step on a tie.",
+      "final_budget_successes": 4,
+      "deterministic_probe": [
+        -0.04134537652134895,
+        0.002479946706444025,
+        0.17709210515022278,
+        -0.07345094531774521
+      ],
+      "reload_probe_matches_validation": true
+    }
+  ],
+  "rule": {
+    "candidates": "step0 and multiples of8192 through65536",
+    "maximize": "validation strict successes per request",
+    "tie": "earliest training step",
+    "report_final_budget_separately": true,
+    "final_test_used_for_selection": false,
+    "freeze_deadline": "2026-12-03"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "turn_steps": 60,
+  "turn_delta": [
+    [
+      "finger2_joint1",
+      0.5
+    ]
+  ]
+}

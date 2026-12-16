@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "name": "thin_coin_index_middle_pinch",
+  "status": "selected development starting configuration; full 180-degree flip unproven",
+  "coin": {
+    "diameter": 0.03,
+    "thickness": 0.003,
+    "mass": 0.008,
+    "solref": [
+      0.004,
+      1.0
+    ],
+    "solimp": [
+      0.9,
+      0.95,
+      0.001
+    ],
+    "friction": [
+      1.0,
+      0.005,
+      0.0001
+    ],
+    "condim": 3,
+    "priority": 1,
+    "collision_shape": "cylinder"
+  },
+  "initialization": {
+    "id": 555,
+    "pair": [
+      2,
+      3
+    ],
+    "qpos": [
+      0.0475,
+      -0.1387,
+      -0.4642,
+      -0.4699,
+      0.5403844678139875,
+      0.15344918526685059,
+      0.831386044776437,
+      0.11760047713017535,
+      0.8215697413667372,
+      0.07496782727761386,
+      0.6143925757236832,
+      0.14821558076721236,
+      -0.1554,
+      0.0,
+      -0.4765,
+      -0.4777,
+      -0.1626,
+      0.0,
+      -0.4768,
+      -0.4683
+    ],
+    "hold_qpos": [
+      0.0475,
+      -0.1387,
+      -0.4642,
+      -0.4699,
+      0.5492044587444931,
+      0.13765094773249414,
+      0.8354613443074003,
+      0.11760047713017535,
+      0.817376281195153,
+      0.0902337454251981,
+      0.6123608243499679,
+      0.14821558076721236,
+      -0.1554,
+      0.0,
+      -0.4765,
+      -0.4777,
+      -0.1626,
+      0.0,
+      -0.4768,
+      -0.4683
+    ],
+    "center": [
+      0.0452494689122493,
+      0.022989919376495804,
+      0.13667965122917997
+    ],
+    "rotation": [
+      0.6540699734952435,
+      -0.4631786831085364,
+      0.35935625747437405,
+      0.4780387615034842
+    ],
+    "gap": 0.004639684294398275,
+    "initial_penetration": 8.527831404605418e-05,
+    "self_penetration": 0.0
+  },
+  "protocol": {
+    "settle_steps": 60,
+    "sustained_steps": 10,
+    "move_steps": 60,
+    "hold_steps": 40,
+    "translation_jitter_m": 0.00025,
+    "seed_start": 0,
+    "seeds": 20,
+    "physics_timestep_s": 0.002,
+    "control_frequency_hz": 20,
+    "home_pose": "HOME_QPOS_PALM_UP",
+    "multiccd": true
+  },
+  "diagnostic_action": {
+    "joint_name": "finger2_joint1",
+    "delta_rad": 0.5,
+    "description": "Smooth3-second index MCP flexion then2-second hold; observed about60-degree face change, not a full flip."
+  },
+  "task_goal": {
+    "face_rotation_degrees": 180,
+    "angular_tolerance_degrees": 20,
+    "linear_speed_tolerance_m_s": 0.02,
+    "angular_speed_tolerance_rad_s": 0.5,
+    "hold_steps": 10,
+    "max_displacement_from_settled_start_m": 0.04,
+    "workspace_center_palm_m": [
+      0.0452494689122493,
+      0.022989919376495804,
+      0.13667965122917997
+    ],
+    "workspace_half_extent_m": [
+      0.04,
+      0.04,
+      0.04
+    ],
+    "allow_brief_flight": true,
+    "require_continuous_contact": false,
+    "endpoint_support": "palm or finger contact, no table/adapter support; rest and target hold required",
+    "horizon_control_steps": 200
+  },
+  "gates": {
+    "reset_linear_speed_m_s": 0.01,
+    "reset_angular_speed_rad_s": 0.5,
+    "max_object_peak_overlap_m": 0.001,
+    "max_object_rest_overlap_m": 0.0005,
+    "max_excluded_cross_digit_intersection_m": 0.0005,
+    "max_arm_drift_m": 0.003,
+    "max_arm_angle_drift_degrees": 2
+  },
+  "evidence": "outputs/coin_flip_feasibility/adjacent/validation20.json",
+  "contact_observation": "Four of20 validated partial-turn trials have one unsupported control endpoint; precise flight durations are not inferred from those samples.",
+  "selection_limits": "\u00b11mm translation sensitivity passed9/10 initialization checks; seed106 exceeded1mm peak object-overlap gate. Keep selected\u00b10.25mm range. Full180-degree controller remains unproven."
+}
